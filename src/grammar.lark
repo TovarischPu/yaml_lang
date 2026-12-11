@@ -1,0 +1,25 @@
+start: statement*
+
+statement: SET NAME "=" value
+
+?value: number
+      | array
+      | expr
+
+number: NUMBER
+array: "#(" [value ("," value)*] ")"
+expr: "@{" op operand+ "}"
+op: PLUS | MINUS | NAME
+
+?operand: value | NAME -> name_ref
+
+SET.2: /set(?![a-zA-Z])/
+PLUS: "+"
+MINUS: "-"
+NAME: /[a-zA-Z]+/
+NUMBER: /0[xX][0-9a-fA-F]+/
+
+COMMENT: /\/\/[^\n]*/
+
+%ignore COMMENT
+%ignore /\s+/
